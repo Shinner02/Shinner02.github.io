@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#d9dde0">
+    <title>Circuit 01 — веб-плеер</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="player.js" defer></script>
+  </head>
+  <body>
+    <main class="device" aria-label="Circuit 01">
+      <div class="screen">
+        <section id="library" aria-labelledby="library-title">
+          <div id="startup-wave" class="startup-wave" aria-hidden="true"></div>
+          <h1 id="library-title" tabindex="-1">Выберите трек</h1>
+          <h2 class="section-label">Демотреки</h2>
+          <ul id="demo-list" class="track-list"></ul>
+          <div id="local-library" hidden>
+            <h2 class="section-label">Мои треки</h2>
+            <ul id="local-list" class="track-list"></ul>
+          </div>
+          <p id="import-status" class="message" role="status" hidden></p>
+          <div class="import-actions">
+            <button id="choose-folder" class="metal-button" type="button">Открыть папку</button>
+            <button id="choose-files" class="metal-button" type="button">Выбрать файлы</button>
+          </div>
+          <input id="folder-input" type="file" webkitdirectory multiple hidden>
+          <input id="files-input" type="file" accept="audio/*,.flac,.mp3,.wav,.m4a,.aac,.ogg,.opus,.webm,.oga,.mp4,.aif,.aiff" multiple hidden>
+        </section>
+
+        <section id="player" aria-labelledby="track-title" hidden>
+          <button id="show-library" class="back-button" type="button"><span aria-hidden="true">‹</span> Треки</button>
+          <div class="artwork">
+            <div id="cover-wave" class="cover-wave" aria-hidden="true"></div>
+            <img id="cover" alt="" hidden>
+          </div>
+          <div class="track-heading">
+            <h1 id="track-title" tabindex="-1"></h1>
+            <p id="track-artist" hidden></p>
+          </div>
+          <div class="seek-control">
+            <div id="seek-wave" class="seek-wave" aria-hidden="true"></div>
+            <input id="seek" type="range" min="0" max="0" step="any" value="0" aria-label="Позиция воспроизведения" disabled>
+          </div>
+          <div class="time-display" aria-hidden="true">
+            <span id="elapsed">0:00</span>
+            <span id="duration">–:––</span>
+          </div>
+          <div class="transport">
+            <button id="previous" class="metal-button transport-button" type="button" aria-label="Предыдущий трек">
+              <span class="icon skip-icon reverse" aria-hidden="true"></span>
+            </button>
+            <button id="play-pause" class="metal-button transport-button primary" type="button" aria-label="Воспроизвести">
+              <span class="icon play-icon" aria-hidden="true"></span>
+            </button>
+            <button id="next" class="metal-button transport-button" type="button" aria-label="Следующий трек">
+              <span class="icon skip-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p id="audio-error" class="message error" role="alert" hidden></p>
+        </section>
+      </div>
+      <div class="wordmark" aria-hidden="true">CIRCUIT 01</div>
+      <audio id="audio" preload="metadata"></audio>
+    </main>
+  </body>
+</html>
